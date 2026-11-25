@@ -55,12 +55,21 @@ Create a new Jira issue. Parse `$ARGUMENTS` for the project key (the word after 
    - **Project key** (e.g. `FN`, `CORE`) — required
    - **Issue type** (e.g. `Bug`, `Story`, `Task`, `Sub-task`) — required, default to `Bug` if the context suggests a bug report
    - **Summary** (title) — required
-   - **Description** — optional but recommended; compose one from conversation context if available. Use Jira wiki markup (e.g. `h3.` for headings, `{{code}}` for inline code, `{code}` blocks for multi-line code). Write each reference to another issue as a short link, for example `[CORE-1234|https://scriveab.atlassian.net/browse/CORE-1234]`. Do not use a bare key, a bare URL, or `|smart-link`, because Jira can render these as large cards.
+   - **Description** — optional but recommended; compose one from conversation context if available. Use Jira wiki markup (e.g. `h3.` for headings, `{{code}}` for inline code, `{code}` blocks for multi-line code). Write each reference to another issue as a short link, for example `[CORE-1234|https://scriveab.atlassian.net/browse/CORE-1234]`. Do not use a bare key, a bare URL, or `|smart-link`, because Jira can render these as large cards. Keep the description short. See **Description content** below.
    - **Notes for QA** (`customfield_10115`) — always include this field. This is a separate field, not part of the description.
      - QA tests through the product only. QA cannot run tests against the code, so do not write `cabal` commands, test names, or other developer steps.
      - If the change has an effect in the product, write numbered steps (using `#` for ordered lists in Jira wiki markup) that QA can do in the UI or the API to verify it.
      - If the change has no effect in the product (for example, a test-only change or a refactor), write "Nothing to test." and give the reason in one sentence.
    - **Do NOT set the assignee** — leave it unassigned.
+
+   **Description content.** The ticket says *what* and *why*. The person who does the work decides *how*. Aim for a description that a reader can take in within a minute.
+   - Write a short problem statement: what is wrong or missing, and why it matters. Two to five sentences, or a short list of examples (for example, related tickets).
+   - Write the goal or the expected result in a few sentences or bullets.
+   - Add constraints only if they are decisions that the implementer must not change (for example, "gate behind a rollout flag", "do not change data").
+   - Do NOT include implementation details: function signatures, code blocks, lists of files or modules to change, tables of call sites, test files to update, or performance tips.
+   - Do NOT include a "Risks and mitigations" section. If there is one important risk or open question, write it in one sentence.
+   - Do NOT include an "After the rollout" or follow-up plan. Mention a follow-up ticket in one line if one exists.
+   - If the conversation produced a detailed design, do not paste it into the ticket. Offer to put it in a comment, or leave it for the implementer.
 
 2. If the issue type is **Bug**, you must include the `customfield_11966` (Bug Classification) field. Choose the most appropriate value:
    - `UI Defect` — visual/layout issues
